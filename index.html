@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charley! You Dey Okay? — KNUST Mental Wellbeing Survey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:   #163B2C;
+    --green:        #1F4D3A;
+    --green-soft:   #2E6A4E;
+    --bubble:       #DCF8E8;
+    --bubble-line:  #B3E8CC;
+    --cream:        #FCF8F1;
+    --card:         #FFFFFF;
+    --amber:        #E8A33D;
+    --amber-dark:   #C97F1E;
+    --ink:          #23291F;
+    --muted:        #6B7566;
+    --line:         #E7E1D3;
+    --radius:       18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',sans-serif;}
+
+  /* ---------- Progress bar ---------- */
+  .progress-wrap{
+    position:sticky; top:0; z-index:50;
+    background:var(--green-deep);
+    padding:10px 18px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .progress-track{
+    flex:1; height:8px; background:rgba(255,255,255,.18);
+    border-radius:99px; overflow:hidden;
+  }
+  .progress-fill{
+    height:100%; width:2%; background:linear-gradient(90deg,var(--amber),#F4C572);
+    border-radius:99px; transition:width .35s ease;
+  }
+  .progress-label{
+    font-family:'Baloo 2',sans-serif; font-size:13px; font-weight:600;
+    color:#fff; opacity:.85; min-width:34px; text-align:right;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:radial-gradient(circle at 20% -10%, var(--green-soft), var(--green-deep) 65%);
+    color:#fff; padding:44px 20px 60px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-60px; bottom:-80px; width:260px; height:260px;
+    background:radial-gradient(circle, rgba(232,163,61,.35), transparent 70%);
+  }
+  .hero-inner{max-width:640px; margin:0 auto; position:relative; z-index:1;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:12.5px; letter-spacing:.06em; text-transform:uppercase;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+    padding:6px 12px; border-radius:99px; margin-bottom:18px; color:#EFE9D8;
+  }
+  .chat-bubble{
+    background:var(--bubble); color:var(--green-deep);
+    border-radius:22px 22px 22px 4px;
+    padding:20px 22px; max-width:92%;
+    box-shadow:0 10px 26px rgba(0,0,0,.18);
+    font-family:'Baloo 2',sans-serif;
+  }
+  .chat-bubble .title{font-size:clamp(28px,6vw,40px); font-weight:800; line-height:1.05; margin:0 0 6px;}
+  .chat-bubble .sub{font-size:16px; font-weight:600; color:var(--green-soft); margin:0;}
+  .chat-tick{font-size:11px; color:var(--green-soft); margin-top:10px; display:flex; gap:6px; align-items:center; font-family:'Inter',sans-serif;}
+  .hero-copy{
+    margin-top:22px; font-size:15px; line-height:1.65; color:#EAE5D6; max-width:520px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;
+  }
+  .pill{
+    font-size:12.5px; font-weight:600; background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.22); padding:7px 13px; border-radius:99px; color:#fff;
+  }
+  .pill strong{color:var(--amber);}
+
+  /* ---------- Sections ---------- */
+  .wrap{max-width:640px; margin:0 auto; padding:0 18px;}
+  .section{margin-top:46px; scroll-margin-top:70px;}
+  .section-head{
+    display:flex; align-items:center; gap:12px; margin-bottom:16px;
+  }
+  .section-icon{
+    width:42px; height:42px; border-radius:13px;
+    background:var(--green); color:var(--amber);
+    display:flex; align-items:center; justify-content:center;
+    font-size:19px; flex-shrink:0;
+  }
+  .section-head h2{margin:0; font-size:21px; color:var(--green-deep);}
+  .section-head p{margin:2px 0 0; font-size:13.5px; color:var(--muted);}
+
+  .msg-bubble{
+    background:var(--bubble); border:1px solid var(--bubble-line);
+    border-radius:16px 16px 16px 4px; padding:12px 16px; margin-bottom:16px;
+    font-size:14px; color:var(--green-deep); max-width:90%;
+  }
+
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:20px 20px 8px; margin-bottom:16px;
+    box-shadow:0 2px 10px rgba(22,59,44,.04);
+  }
+  .q-label{
+    font-weight:600; font-size:15px; margin:0 0 4px; color:var(--ink);
+  }
+  .q-label .req{color:var(--amber-dark); font-weight:700;}
+  .q-hint{font-size:12.5px; color:var(--muted); margin:0 0 12px;}
+
+  /* chip inputs */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .chip{position:relative;}
+  .chip input{position:absolute; opacity:0; inset:0; width:100%; height:100%; cursor:pointer; margin:0;}
+  .chip span{
+    display:inline-block; padding:9px 15px; border-radius:99px;
+    border:1.5px solid var(--line); font-size:13.5px; font-weight:500;
+    color:var(--ink); background:#fff; transition:.15s ease; cursor:pointer;
+  }
+  .chip:has(input:checked) span{
+    background:var(--green); border-color:var(--green); color:#fff;
+  }
+  .chip:has(input:focus-visible) span{outline:2px solid var(--amber); outline-offset:2px;}
+  .chip:hover span{border-color:var(--green-soft);}
+
+  .other-text{
+    margin:-6px 0 16px; width:100%; padding:10px 12px; border-radius:10px;
+    border:1.5px solid var(--line); font-family:'Inter',sans-serif; font-size:13.5px;
+    display:none;
+  }
+  .other-text.show{display:block;}
+
+  textarea{
+    width:100%; min-height:90px; border-radius:12px; border:1.5px solid var(--line);
+    padding:12px 14px; font-family:'Inter',sans-serif; font-size:14px; margin-bottom:16px;
+    resize:vertical;
+  }
+  textarea:focus, .other-text:focus{outline:none; border-color:var(--green-soft);}
+
+  /* likert table */
+  .likert{width:100%; border-collapse:collapse; margin-bottom:6px;}
+  .likert th{font-size:11px; color:var(--muted); font-weight:600; padding-bottom:8px; text-align:center;}
+  .likert td{padding:10px 0; border-top:1px solid var(--line); text-align:center; vertical-align:middle;}
+  .likert td.stmt{text-align:left; font-size:13.5px; padding-right:10px; max-width:170px; line-height:1.35;}
+  .likert-radio{width:19px; height:19px; accent-color:var(--green); cursor:pointer;}
+  .likert-scale-note{font-size:11.5px; color:var(--muted); margin-bottom:14px;}
+
+  fieldset{border:none; padding:0; margin:0;}
+  legend{padding:0;}
+
+  .conditional{
+    border-left:3px solid var(--amber); padding-left:14px; margin:0 0 16px;
+    display:none;
+  }
+  .conditional.show{display:block;}
+
+  /* submit */
+  .submit-wrap{margin:40px 0 10px; text-align:center;}
+  button.submit-btn{
+    font-family:'Baloo 2',sans-serif; font-size:17px; font-weight:700;
+    background:var(--amber); color:var(--green-deep); border:none;
+    padding:15px 34px; border-radius:99px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(232,163,61,.35); transition:.15s ease;
+  }
+  button.submit-btn:hover{background:var(--amber-dark); transform:translateY(-1px);}
+  button.submit-btn:disabled{opacity:.6; cursor:wait; transform:none;}
+  .privacy-note{font-size:12px; color:var(--muted); margin-top:12px;}
+  .error-note{font-size:13px; color:#B23A3A; margin-top:10px; display:none;}
+  .error-note.show{display:block;}
+
+  /* thank you */
+  #thankyou{
+    display:none; text-align:center; padding:70px 20px 40px;
+  }
+  #thankyou.show{display:block;}
+  #thankyou .chat-bubble{margin:0 auto 18px; border-radius:22px 22px 4px 22px; display:inline-block; text-align:left;}
+  #thankyou .big{font-size:44px;}
+  #thankyou p{color:var(--muted); font-size:14px; max-width:420px; margin:0 auto;}
+  #formArea.hide{display:none;}
+
+  footer{
+    text-align:center; font-size:12px; color:var(--muted); margin-top:50px; padding:0 20px;
+  }
+
+  @media (max-width:480px){
+    .hero{padding:32px 16px 48px;}
+    .section{margin-top:36px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-wrap">
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel">0%</div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">💬 KNUST Communication Design · Research Study</span>
+    <div class="chat-bubble">
+      <p class="title">Charley!<br>You dey okay? 👋</p>
+      <p class="sub">Beyond the Books</p>
+      <div class="chat-tick">🕐 8–10 mins · ✅ 100% anonymous</div>
+    </div>
+    <p class="hero-copy">
+      Real talk — we're a group of Comm Design students trying to understand how KNUST students
+      really feel about mental health and the Counselling Centre. No judgement, no names,
+      just your honest answers. Everything you share here stays anonymous and is used only
+      for this academic project.
+    </p>
+    <div class="hero-meta">
+      <span class="pill">Supervisor: <strong>Dr. Benjamin Prempeh</strong></span>
+      <span class="pill">Dept. of Communication Design</span>
+      <span class="pill">July 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="formArea">
+
+<form id="surveyForm" action="https://formspree.io/f/xvzekdpy" method="POST">
+
+  <!-- SECTION A -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">👤</div>
+      <div><h2>A little about you</h2><p>Quick and painless — three questions.</p></div>
+    </div>
+
+    <div class="card">
+      <p class="q-label">A1. Sex <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="A1_sex" value="Male" required><span>Male</span></label>
+        <label class="chip"><input type="radio" name="A1_sex" value="Female"><span>Female</span></label>
+        <label class="chip"><input type="radio" name="A1_sex" value="Prefer not to say"><span>Prefer not to say</span></label>
+      </div>
+
+      <p class="q-label">A2. Age range <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="A2_age" value="Below 18" required><span>Below 18</span></label>
+        <label class="chip"><input type="radio" name="A2_age" value="18–20"><span>18 – 20</span></label>
+        <label class="chip"><input type="radio" name="A2_age" value="21–23"><span>21 – 23</span></label>
+        <label class="chip"><input type="radio" name="A2_age" value="24–26"><span>24 – 26</span></label>
+        <label class="chip"><input type="radio" name="A2_age" value="Above 26"><span>Above 26</span></label>
+      </div>
+
+      <p class="q-label">A3. College <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="A3_college" value="College of Agriculture and Natural Resources" required><span>Agriculture &amp; Natural Resources</span></label>
+        <label class="chip"><input type="radio" name="A3_college" value="College of Art and Built Environment"><span>Art &amp; Built Environment</span></label>
+        <label class="chip"><input type="radio" name="A3_college" value="College of Engineering"><span>Engineering</span></label>
+        <label class="chip"><input type="radio" name="A3_college" value="College of Health Sciences"><span>Health Sciences</span></label>
+        <label class="chip"><input type="radio" name="A3_college" value="College of Humanities and Social Sciences"><span>Humanities &amp; Social Sciences</span></label>
+        <label class="chip"><input type="radio" name="A3_college" value="College of Science"><span>Science</span></label>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION B -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">🌱</div>
+      <div><h2>Beyond the books</h2><p>How you've really been doing.</p></div>
+    </div>
+    <div class="msg-bubble">There's no wrong answer here — just be honest with yourself.</div>
+
+    <div class="card">
+      <p class="q-label">B1. How would you describe your current mental wellbeing? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="B1_wellbeing" value="Excellent" required><span>Excellent</span></label>
+        <label class="chip"><input type="radio" name="B1_wellbeing" value="Good"><span>Good</span></label>
+        <label class="chip"><input type="radio" name="B1_wellbeing" value="Fair"><span>Fair</span></label>
+        <label class="chip"><input type="radio" name="B1_wellbeing" value="Poor"><span>Poor</span></label>
+        <label class="chip"><input type="radio" name="B1_wellbeing" value="Very poor"><span>Very poor</span></label>
+      </div>
+
+      <p class="q-label">B2. How often do you feel overwhelmed by school or personal life? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="B2_overwhelmed" value="Never" required><span>Never</span></label>
+        <label class="chip"><input type="radio" name="B2_overwhelmed" value="Once in a while"><span>Once in a while</span></label>
+        <label class="chip"><input type="radio" name="B2_overwhelmed" value="Sometimes"><span>Sometimes</span></label>
+        <label class="chip"><input type="radio" name="B2_overwhelmed" value="Often"><span>Often</span></label>
+        <label class="chip"><input type="radio" name="B2_overwhelmed" value="Very often"><span>Very often</span></label>
+      </div>
+
+      <p class="q-label">B3. Which of the following affect your mental wellbeing?</p>
+      <p class="q-hint">Tick all that apply.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Academic pressure"><span>Academic pressure</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Financial challenges"><span>Financial challenges</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Relationships"><span>Relationships</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Family issues"><span>Family issues</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Loneliness"><span>Loneliness</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Social media"><span>Social media</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Health concerns"><span>Health concerns</span></label>
+        <label class="chip"><input type="checkbox" name="B3_factors" value="Career uncertainty"><span>Career uncertainty</span></label>
+        <label class="chip"><input type="checkbox" id="B3_other_cb" name="B3_factors" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other-text" id="B3_other_text" name="B3_other_detail" placeholder="Tell us more…">
+
+      <p class="q-label">B4. When you're emotionally overwhelmed, who do you usually talk to? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="B4_talk" value="No one" required><span>No one</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Friend"><span>Friend</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Parent/Guardian"><span>Parent/Guardian</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Partner"><span>Partner</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Sibling"><span>Sibling</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Religious leader"><span>Religious leader</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Counsellor"><span>Counsellor</span></label>
+        <label class="chip"><input type="radio" name="B4_talk" value="Lecturer"><span>Lecturer</span></label>
+        <label class="chip"><input type="radio" id="B4_other_radio" name="B4_talk" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other-text" id="B4_other_text" name="B4_other_detail" placeholder="Who else?">
+    </div>
+  </div>
+
+  <!-- SECTION C -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">🧭</div>
+      <div><h2>The Counselling Centre</h2><p>What you know (or don't) about it.</p></div>
+    </div>
+
+    <div class="card">
+      <p class="q-label">C1. Before this survey, did you know KNUST has a Counselling Centre? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="C1_aware" value="Yes" required><span>Yes</span></label>
+        <label class="chip"><input type="radio" name="C1_aware" value="No"><span>No</span></label>
+      </div>
+
+      <p class="q-label">C2. Do you know where it's located? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="C2_location" value="Yes" required><span>Yes</span></label>
+        <label class="chip"><input type="radio" name="C2_location" value="No"><span>No</span></label>
+        <label class="chip"><input type="radio" name="C2_location" value="Not sure"><span>Not sure</span></label>
+      </div>
+
+      <p class="q-label">C3. Do you know how to book an appointment? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="C3_booking" value="Yes" required><span>Yes</span></label>
+        <label class="chip"><input type="radio" name="C3_booking" value="No"><span>No</span></label>
+        <label class="chip"><input type="radio" name="C3_booking" value="Not sure"><span>Not sure</span></label>
+      </div>
+
+      <p class="q-label">C4. Which services do you know it provides?</p>
+      <p class="q-hint">Tick all that apply.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="C4_services" value="Academic counselling"><span>Academic counselling</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Stress and anxiety management"><span>Stress &amp; anxiety management</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Relationship counselling"><span>Relationship counselling</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Career guidance"><span>Career guidance</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Personal counselling"><span>Personal counselling</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Crisis intervention"><span>Crisis intervention</span></label>
+        <label class="chip"><input type="checkbox" name="C4_services" value="Not sure what services are offered"><span>Not sure what's offered</span></label>
+      </div>
+
+      <p class="q-label">C5. How did you first hear about the Counselling Centre?</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="C5_source" value="Orientation"><span>Orientation</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="Lecturer"><span>Lecturer</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="Friend"><span>Friend</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="Social media"><span>Social media</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="Posters/Flyers"><span>Posters/Flyers</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="University website"><span>University website</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="Student leader"><span>Student leader</span></label>
+        <label class="chip"><input type="radio" name="C5_source" value="This survey is the first time I've heard about it"><span>First time — this survey</span></label>
+        <label class="chip"><input type="radio" id="C5_other_radio" name="C5_source" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other-text" id="C5_other_text" name="C5_other_detail" placeholder="Where else?">
+    </div>
+  </div>
+
+  <!-- SECTION D -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">💭</div>
+      <div><h2>Your honest opinion</h2><p>How much do you agree with each?</p></div>
+    </div>
+    <div class="card">
+      <p class="likert-scale-note">1 = Strongly Disagree · 2 = Disagree · 3 = Neutral · 4 = Agree · 5 = Strongly Agree</p>
+      <table class="likert">
+        <tr><th class="stmt"></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+        <tr>
+          <td class="stmt">Many students believe counselling is only for people with serious mental health problems.</td>
+          <td><input class="likert-radio" type="radio" name="D1" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D1" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D1" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D1" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D1" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">Seeking counselling is a normal part of taking care of one's mental wellbeing.</td>
+          <td><input class="likert-radio" type="radio" name="D2" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D2" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D2" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D2" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D2" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">Seeking counselling is a sign of strength.</td>
+          <td><input class="likert-radio" type="radio" name="D3" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D3" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D3" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D3" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D3" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">I would feel comfortable visiting the Counselling Centre.</td>
+          <td><input class="likert-radio" type="radio" name="D4" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D4" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D4" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D4" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D4" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">I worry that people may judge me if they know I visited the Counselling Centre.</td>
+          <td><input class="likert-radio" type="radio" name="D5" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D5" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D5" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D5" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D5" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">I believe counselling can help students cope with challenges.</td>
+          <td><input class="likert-radio" type="radio" name="D6" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D6" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D6" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D6" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D6" value="5"></td>
+        </tr>
+        <tr>
+          <td class="stmt">I trust that conversations with counsellors remain confidential.</td>
+          <td><input class="likert-radio" type="radio" name="D7" value="1" required></td>
+          <td><input class="likert-radio" type="radio" name="D7" value="2"></td>
+          <td><input class="likert-radio" type="radio" name="D7" value="3"></td>
+          <td><input class="likert-radio" type="radio" name="D7" value="4"></td>
+          <td><input class="likert-radio" type="radio" name="D7" value="5"></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION E -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">🚪</div>
+      <div><h2>Have you gone before?</h2><p>Your own experience (or reasons you haven't).</p></div>
+    </div>
+    <div class="card">
+      <p class="q-label">E1. Have you ever visited the Counselling Centre? <span class="req">*</span></p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="E1_visited" value="Yes" required id="E1_yes"><span>Yes</span></label>
+        <label class="chip"><input type="radio" name="E1_visited" value="No" id="E1_no"><span>No</span></label>
+      </div>
+
+      <div class="conditional" id="E2_block">
+        <p class="q-label">E2. How would you rate your experience?</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="E2_rating" value="Excellent"><span>Excellent</span></label>
+          <label class="chip"><input type="radio" name="E2_rating" value="Good"><span>Good</span></label>
+          <label class="chip"><input type="radio" name="E2_rating" value="Fair"><span>Fair</span></label>
+          <label class="chip"><input type="radio" name="E2_rating" value="Poor"><span>Poor</span></label>
+          <label class="chip"><input type="radio" name="E2_rating" value="Very poor"><span>Very poor</span></label>
+        </div>
+      </div>
+
+      <div class="conditional" id="E3_block">
+        <p class="q-label">E3. If you've never visited, why not?</p>
+        <p class="q-hint">Tick all that apply.</p>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't think my problem is serious enough"><span>Problem not serious enough</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't know where the center is"><span>Don't know where it is</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't know how counseling works"><span>Don't know how it works</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't have time"><span>Don't have time</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I prefer solving problems on my own"><span>Prefer solving it myself</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I fear being judged"><span>Fear being judged</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't trust confidentiality"><span>Don't trust confidentiality</span></label>
+          <label class="chip"><input type="checkbox" name="E3_reasons" value="I don't think counseling would help"><span>Don't think it would help</span></label>
+          <label class="chip"><input type="checkbox" id="E3_other_cb" name="E3_reasons" value="Other"><span>Other</span></label>
+        </div>
+        <input type="text" class="other-text" id="E3_other_text" name="E3_other_detail" placeholder="Tell us more…">
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION F -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">📣</div>
+      <div><h2>Help us design the campaign</h2><p>What would actually reach you?</p></div>
+    </div>
+    <div class="card">
+      <p class="q-label">F1. Which type of mental health content would you most likely watch?</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="F1_content" value="Student stories"><span>Student stories</span></label>
+        <label class="chip"><input type="radio" name="F1_content" value="Animation"><span>Animation</span></label>
+        <label class="chip"><input type="radio" name="F1_content" value="Counsellor Q&A"><span>Counsellor Q&amp;A</span></label>
+        <label class="chip"><input type="radio" name="F1_content" value="Myth vs Fact"><span>Myth vs Fact</span></label>
+        <label class="chip"><input type="radio" name="F1_content" value="Documentary"><span>Documentary</span></label>
+        <label class="chip"><input type="radio" name="F1_content" value="Comedy skit"><span>Comedy skit</span></label>
+        <label class="chip"><input type="radio" id="F1_other_radio" name="F1_content" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other-text" id="F1_other_text" name="F1_other_detail" placeholder="What else?">
+
+      <p class="q-label">F2. Which channels do you pay the most attention to on campus?</p>
+      <p class="q-hint">Tick all that apply.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Instagram"><span>Instagram</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="TikTok"><span>TikTok</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="WhatsApp"><span>WhatsApp</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="X (Twitter)"><span>X (Twitter)</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Posters"><span>Posters</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Digital screens"><span>Digital screens</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Student influencers"><span>Student influencers</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Campus radio"><span>Campus radio</span></label>
+        <label class="chip"><input type="checkbox" name="F2_channels" value="Events"><span>Events</span></label>
+      </div>
+
+      <p class="q-label">F3. What would most encourage you to consider visiting the Counselling Centre?</p>
+      <p class="q-hint">Tick all that apply.</p>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Student testimonials"><span>Student testimonials</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Short videos"><span>Short videos</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Anonymous online booking"><span>Anonymous online booking</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Mental health workshops"><span>Mental health workshops</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Social media campaigns"><span>Social media campaigns</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Friendly posters"><span>Friendly posters</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Student ambassadors"><span>Student ambassadors</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Clear information about counseling"><span>Clear information</span></label>
+        <label class="chip"><input type="checkbox" name="F3_encourage" value="Interactive events"><span>Interactive events</span></label>
+      </div>
+
+      <p class="q-label">F4. Which campaign message would most encourage you (or someone you know) to seek support?</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="F4_message" value="Charley! You Dey Okay?"><span>"Charley! You Dey Okay?"</span></label>
+        <label class="chip"><input type="radio" name="F4_message" value="Beyond the Books"><span>"Beyond the Books"</span></label>
+        <label class="chip"><input type="radio" name="F4_message" value="It's Okay to Talk"><span>"It's Okay to Talk"</span></label>
+        <label class="chip"><input type="radio" name="F4_message" value="You Don't Have to Carry It Alone"><span>"You Don't Have to Carry It Alone"</span></label>
+        <label class="chip"><input type="radio" name="F4_message" value="Your Mental Health Matters"><span>"Your Mental Health Matters"</span></label>
+        <label class="chip"><input type="radio" id="F4_other_radio" name="F4_message" value="Other"><span>Other</span></label>
+      </div>
+      <input type="text" class="other-text" id="F4_other_text" name="F4_other_detail" placeholder="Your own words…">
+    </div>
+  </div>
+
+  <!-- SECTION G -->
+  <div class="section" data-section>
+    <div class="section-head">
+      <div class="section-icon">✍️</div>
+      <div><h2>In your own words</h2><p>Totally optional, but this is where the gold is.</p></div>
+    </div>
+    <div class="card">
+      <p class="q-label">G1. What comes to mind when you hear "Counselling Centre"?</p>
+      <textarea name="G1_response" placeholder="Type freely…"></textarea>
+
+      <p class="q-label">G2. What would make you feel more comfortable seeking counselling?</p>
+      <textarea name="G2_response" placeholder="Type freely…"></textarea>
+
+      <p class="q-label">G3. If you could change one thing about how the university promotes mental health support, what would it be?</p>
+      <textarea name="G3_response" placeholder="Type freely…"></textarea>
+
+      <p class="q-label">G4. If you could ask the Counselling Centre one anonymous question, what would it be?</p>
+      <textarea name="G4_response" placeholder="Type freely…"></textarea>
+    </div>
+  </div>
+
+  <div class="submit-wrap">
+    <button type="submit" class="submit-btn" id="submitBtn">Send my answers →</button>
+    <p class="privacy-note">🔒 Your responses are anonymous and used only for this academic research project.</p>
+    <p class="error-note" id="errorNote">Something went wrong sending your response — please check your connection and try again.</p>
+  </div>
+</form>
+</div>
+
+<div id="thankyou">
+  <div class="chat-bubble">
+    <p class="sub" style="margin-bottom:4px;">Charley,</p>
+    <p class="title" style="font-size:28px;">you're solid. Medaase! 🙏</p>
+  </div>
+  <p>Thank you for being real with us. Your answers will directly shape how KNUST talks about
+  mental health going forward. Take care of yourself out there — and remember, the
+  Counselling Centre is there whenever you need it.</p>
+</div>
+
+<footer>
+  KNUST · Department of Communication Design · College of Art and Built Environment<br>
+  "Charley! You Dey Okay? — Beyond the Books" · Supervisor: Dr. Benjamin Prempeh · July 2026
+</footer>
+
+<script>
+  // ---- Progress bar ----
+  const sections = document.querySelectorAll('[data-section]');
+  const fill = document.getElementById('progressFill');
+  const label = document.getElementById('progressLabel');
+  function updateProgress(){
+    const scrollTop = window.scrollY + window.innerHeight * 0.35;
+    let passed = 0;
+    sections.forEach(s => { if (s.offsetTop <= scrollTop) passed++; });
+    const pct = Math.min(100, Math.max(4, Math.round((passed / sections.length) * 100)));
+    fill.style.width = pct + '%';
+    label.textContent = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress);
+  window.addEventListener('load', updateProgress);
+
+  // ---- Other-field toggles ----
+  function bindOther(triggerEl, textEl){
+    if(!triggerEl) return;
+    const name = triggerEl.name;
+    document.getElementsByName(name).forEach(input => {
+      input.addEventListener('change', () => {
+        if (triggerEl.checked) textEl.classList.add('show');
+        else textEl.classList.remove('show');
+      });
+    });
+  }
+  bindOther(document.getElementById('B3_other_cb'), document.getElementById('B3_other_text'));
+  bindOther(document.getElementById('B4_other_radio'), document.getElementById('B4_other_text'));
+  bindOther(document.getElementById('C5_other_radio'), document.getElementById('C5_other_text'));
+  bindOther(document.getElementById('E3_other_cb'), document.getElementById('E3_other_text'));
+  bindOther(document.getElementById('F1_other_radio'), document.getElementById('F1_other_text'));
+  bindOther(document.getElementById('F4_other_radio'), document.getElementById('F4_other_text'));
+
+  // ---- E1 conditional logic ----
+  const e1Yes = document.getElementById('E1_yes');
+  const e1No = document.getElementById('E1_no');
+  const e2Block = document.getElementById('E2_block');
+  const e3Block = document.getElementById('E3_block');
+  function updateE(){
+    if(e1Yes.checked){ e2Block.classList.add('show'); e3Block.classList.remove('show'); }
+    else if(e1No.checked){ e3Block.classList.add('show'); e2Block.classList.remove('show'); }
+  }
+  e1Yes.addEventListener('change', updateE);
+  e1No.addEventListener('change', updateE);
+
+  // ---- Submit via fetch to Formspree ----
+  const form = document.getElementById('surveyForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const errorNote = document.getElementById('errorNote');
+  const formArea = document.getElementById('formArea');
+  const thankyou = document.getElementById('thankyou');
+  const progressWrap = document.querySelector('.progress-wrap');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorNote.classList.remove('show');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        formArea.classList.add('hide');
+        progressWrap.style.display = 'none';
+        thankyou.classList.add('show');
+        window.scrollTo({top:0, behavior:'smooth'});
+      } else {
+        throw new Error('Formspree error');
+      }
+    } catch (err) {
+      errorNote.classList.add('show');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send my answers →';
+    }
+  });
+</script>
+</body>
+</html>
